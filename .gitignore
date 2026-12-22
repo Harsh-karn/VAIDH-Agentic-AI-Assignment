@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Secrets & local config
+.env
+.env.local
+
+# Large supplied dataset & assignment PDF (keep local, do not push)
+VAIDH_Agentic_AI_Data_230/
+Agentic_AI_Assignment.pdf
+
+# Runtime state & scratch outputs
+.runtime/
+tmp/
+*.log
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
