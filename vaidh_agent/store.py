@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import shutil
+import threading
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -53,6 +54,7 @@ class StateStore:
     """
 
     def __init__(self, run_dir: Path) -> None:
+        self._lock = threading.RLock()
         self.run_dir = Path(run_dir)
         self.state_path = self.run_dir / "state.json"
         self.trace_path = self.run_dir / "trace.jsonl"
@@ -64,7 +66,8 @@ class StateStore:
             self.save()
 
     def save(self) -> None:
-        _atomic_write_json(self.state_path, self._state)
+        with self._lock:
+            _atomic_write_json(self.state_path, self._state)
 
     def reset(self) -> None:
         """Completely clear state and traces for a new case or trial."""

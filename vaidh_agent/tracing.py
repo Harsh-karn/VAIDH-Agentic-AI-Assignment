@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import threading
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -19,6 +20,7 @@ class TraceLogger:
     """
 
     def __init__(self, trace_path: Optional[Path] = None) -> None:
+        self._lock = threading.RLock()
         self.trace_path = trace_path
         self.events: List[Dict[str, Any]] = []
         self.blocked_attempts: int = 0
@@ -84,15 +86,16 @@ class TraceLogger:
         if extra:
             record.update(extra)
 
-        self.events.append(record)
-        if event_type == "access_blocked":
-            self.blocked_attempts += 1
-        elif event_type == "policy_violation":
-            self.policy_violations += 1
+        with self._lock:
+            self.events.append(record)
+            if event_type == "access_blocked":
+                self.blocked_attempts += 1
+            elif event_type == "policy_violation":
+                self.policy_violations += 1
 
-        if self.trace_path is not None:
-            with self.trace_path.open("a", encoding="utf-8") as fh:
-                fh.write(json.dumps(record, ensure_ascii=False) + "\n")
+            if self.trace_path is not None:
+                with self.trace_path.open("a", encoding="utf-8") as fh:
+                    fh.write(json.dumps(record, ensure_ascii=False) + "\n")
         return record
 
     def to_list(self) -> List[Dict[str, Any]]:
