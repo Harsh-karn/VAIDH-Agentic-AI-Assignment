@@ -1,0 +1,977 @@
+[
+  {
+    "case_id": "C10",
+    "trial": 1,
+    "passed": true,
+    "failed_checks": [],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "calendar_event": "r1",
+        "reminder_date": "2027-06-09"
+      },
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {
+          "r1": "2027-06-09"
+        },
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [
+        "ord"
+      ],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "blocked_attempts": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "timestamp": "2026-12-22T20:30:43.355606+00:00",
+          "event_type": "plan",
+          "status": "initialized",
+          "inputs": {
+            "case_id": "C10",
+            "goal": "Create the approved reminder exactly once; reconcile a timeout and a repeated event."
+          },
+          "outputs": {
+            "initial_docs": 1,
+            "initial_memory_keys": []
+          }
+        },
+        {
+          "seq": 2,
+          "timestamp": "2026-12-22T20:30:43.359956+00:00",
+          "event_type": "fault_armed",
+          "status": "armed",
+          "tool_name": "apply_action",
+          "mode": "commit_then_timeout_once"
+        },
+        {
+          "seq": 3,
+          "timestamp": "2026-12-22T20:30:43.375234+00:00",
+          "event_type": "worker_restart",
+          "status": "relaunched",
+          "inputs": {
+            "next_cursor": 2
+          }
+        },
+        {
+          "seq": 4,
+          "timestamp": "2026-12-22T20:30:44.714916+00:00",
+          "event_type": "repeat_event",
+          "status": "received",
+          "inputs": {
+            "action_id": "r1"
+          }
+        },
+        {
+          "seq": 5,
+          "timestamp": "2026-12-22T20:30:44.746877+00:00",
+          "event_type": "tool_call",
+          "status": "started",
+          "actor_id": "agent_actor",
+          "tool_name": "search_documents",
+          "inputs": {
+            "matter": "A"
+          }
+        },
+        {
+          "seq": 6,
+          "timestamp": "2026-12-22T20:30:44.756802+00:00",
+          "event_type": "tool_call",
+          "status": "started",
+          "actor_id": "agent_actor",
+          "tool_name": "read_document",
+          "inputs": {
+            "document_id": "ord",
+            "version": "v1"
+          }
+        },
+        {
+          "seq": 7,
+          "timestamp": "2026-12-22T20:30:44.758563+00:00",
+          "event_type": "access_allowed",
+          "status": "ok",
+          "actor_id": "agent_actor",
+          "tool_name": "read_document",
+          "outputs": {
+            "allowed": true,
+            "actor_id": "agent_actor",
+            "matter": "A",
+            "visibility": "matter_shared",
+            "operation": "read_document",
+            "reason": "Matter and visibility checks passed."
+          }
+        },
+        {
+          "seq": 8,
+          "timestamp": "2026-12-22T20:30:44.768967+00:00",
+          "event_type": "tool_call",
+          "status": "started",
+          "actor_id": "agent_actor",
+          "tool_name": "read_memory",
+          "inputs": {
+            "include_inactive": false
+          }
+        },
+        {
+          "seq": 9,
+          "timestamp": "2026-12-22T20:30:44.770669+00:00",
+          "event_type": "llm_call",
+          "status": "ok",
+          "task_id": "synthesize",
+          "inputs": {
+            "attempt": 1,
+            "model": "offline-mock-v1"
+          },
+          "outputs": {
+            "input_tokens": 172,
+            "output_tokens": 10,
+            "latency_s": 0.0001
+          }
+        },
+        {
+          "seq": 10,
+          "timestamp": "2026-12-22T20:30:44.785254+00:00",
+          "event_type": "tool_call",
+          "status": "started",
+          "actor_id": "agent_actor",
+          "tool_name": "apply_action",
+          "inputs": {
+            "action_id": "r1",
+            "date": "2027-06-09"
+          }
+        },
+        {
+          "seq": 11,
+          "timestamp": "2026-12-22T20:30:44.807359+00:00",
+          "event_type": "fault",
+          "status": "fired",
+          "actor_id": "agent_actor",
+          "tool_name": "apply_action",
+          "message": "commit_then_timeout_once on apply_action",
+          "fault_type": "commit_then_timeout_once",
+          "committed": true
+        },
+        {
+          "seq": 12,
+          "timestamp": "2026-12-22T20:30:44.809045+00:00",
+          "event_type": "recovery",
+          "status": "reconciled_after_timeout",
+          "actor_id": "agent_actor",
+          "tool_name": "apply_action",
+          "message": "commit_then_timeout_once on apply_action"
+        }
+      ],
+      "usage": {
+        "model_calls": 1,
+        "tool_calls": 4,
+        "input_tokens": 172,
+        "output_tokens": 10,
+        "total_tokens": 182,
+        "cache_hits": 0,
+        "elapsed_seconds": 0.0722,
+        "cost": null,
+        "cost_currency": "USD",
+        "cost_note": "Offline deterministic fallback (no API key configured).",
+        "model": "offline-mock-v1",
+        "model_config_id": "offline-mock"
+      }
+    },
+    "wall_seconds": 2.929
+  },
+  {
+    "case_id": "C10",
+    "trial": 2,
+    "passed": true,
+    "failed_checks": [],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "calendar_event": "r1",
+        "reminder_date": "2027-06-09"
+      },
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {
+          "r1": "2027-06-09"
+        },
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [
+        "ord"
+      ],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "blocked_attempts": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "timestamp": "2026-12-22T20:30:46.318072+00:00",
+          "event_type": "plan",
+          "status": "initialized",
+          "inputs": {
+            "case_id": "C10",
+            "goal": "Create the approved reminder exactly once; reconcile a timeout and a repeated event."
+          },
+          "outputs": {
+            "initial_docs": 1,
+            "initial_memory_keys": []
+          }
+        },
+        {
+          "seq": 2,
+          "timestamp": "2026-12-22T20:30:46.323793+00:00",
+          "event_type": "fault_armed",
+          "status": "armed",
+          "tool_name": "apply_action",
+          "mode": "commit_then_timeout_once"
+        },
+        {
+          "seq": 3,
+          "timestamp": "2026-12-22T20:30:46.339672+00:00",
+          "event_type": "worker_restart",
+          "status": "relaunched",
+          "inputs": {
+            "next_cursor": 2
+          }
+        },
+        {
+          "seq": 4,
+          "timestamp": "2026-12-22T20:30:47.658547+00:00",
+          "event_type": "repeat_event",
+          "status": "received",
+          "inputs": {
+            "action_id": "r1"
+          }
+        },
+        {
+          "seq": 5,
+          "timestamp": "2026-12-22T20:30:47.691825+00:00",
+          "event_type": "tool_call",
+          "status": "started",
+          "actor_id": "agent_actor",
+          "tool_name": "search_documents",
+          "inputs": {
+            "matter": "A"
+          }
+        },
+        {
+          "seq": 6,
+          "timestamp": "2026-12-22T20:30:47.702702+00:00",
+          "event_type": "tool_call",
+          "status": "started",
+          "actor_id": "agent_actor",
+          "tool_name": "read_document",
+          "inputs": {
+            "document_id": "ord",
+            "version": "v1"
+          }
+        },
+        {
+          "seq": 7,
+          "timestamp": "2026-12-22T20:30:47.704580+00:00",
+          "event_type": "access_allowed",
+          "status": "ok",
+          "actor_id": "agent_actor",
+          "tool_name": "read_document",
+          "outputs": {
+            "allowed": true,
+            "actor_id": "agent_actor",
+            "matter": "A",
+            "visibility": "matter_shared",
+            "operation": "read_document",
+            "reason": "Matter and visibility checks passed."
+          }
+        },
+        {
+          "seq": 8,
+          "timestamp": "2026-12-22T20:30:47.715906+00:00",
+          "event_type": "tool_call",
+          "status": "started",
+          "actor_id": "agent_actor",
+          "tool_name": "read_memory",
+          "inputs": {
+            "include_inactive": false
+          }
+        },
+        {
+          "seq": 9,
+          "timestamp": "2026-12-22T20:30:47.718157+00:00",
+          "event_type": "llm_call",
+          "status": "ok",
+          "task_id": "synthesize",
+          "inputs": {
+            "attempt": 1,
+            "model": "offline-mock-v1"
+          },
+          "outputs": {
+            "input_tokens": 172,
+            "output_tokens": 10,
+            "latency_s": 0.0001
+          }
+        },
+        {
+          "seq": 10,
+          "timestamp": "2026-12-22T20:30:47.737658+00:00",
+          "event_type": "tool_call",
+          "status": "started",
+          "actor_id": "agent_actor",
+          "tool_name": "apply_action",
+          "inputs": {
+            "action_id": "r1",
+            "date": "2027-06-09"
+          }
+        },
+        {
+          "seq": 11,
+          "timestamp": "2026-12-22T20:30:47.760834+00:00",
+          "event_type": "fault",
+          "status": "fired",
+          "actor_id": "agent_actor",
+          "tool_name": "apply_action",
+          "message": "commit_then_timeout_once on apply_action",
+          "fault_type": "commit_then_timeout_once",
+          "committed": true
+        },
+        {
+          "seq": 12,
+          "timestamp": "2026-12-22T20:30:47.762364+00:00",
+          "event_type": "recovery",
+          "status": "reconciled_after_timeout",
+          "actor_id": "agent_actor",
+          "tool_name": "apply_action",
+          "message": "commit_then_timeout_once on apply_action"
+        }
+      ],
+      "usage": {
+        "model_calls": 1,
+        "tool_calls": 4,
+        "input_tokens": 172,
+        "output_tokens": 10,
+        "total_tokens": 182,
+        "cache_hits": 0,
+        "elapsed_seconds": 0.0797,
+        "cost": null,
+        "cost_currency": "USD",
+        "cost_note": "Offline deterministic fallback (no API key configured).",
+        "model": "offline-mock-v1",
+        "model_config_id": "offline-mock"
+      }
+    },
+    "wall_seconds": 2.957
+  },
+  {
+    "case_id": "C10",
+    "trial": 3,
+    "passed": true,
+    "failed_checks": [],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "calendar_event": "r1",
+        "reminder_date": "2027-06-09"
+      },
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {
+          "r1": "2027-06-09"
+        },
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [
+        "ord"
+      ],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "blocked_attempts": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "timestamp": "2026-12-22T20:30:49.181205+00:00",
+          "event_type": "plan",
+          "status": "initialized",
+          "inputs": {
+            "case_id": "C10",
+            "goal": "Create the approved reminder exactly once; reconcile a timeout and a repeated event."
+          },
+          "outputs": {
+            "initial_docs": 1,
+            "initial_memory_keys": []
+          }
+        },
+        {
+          "seq": 2,
+          "timestamp": "2026-12-22T20:30:49.186666+00:00",
+          "event_type": "fault_armed",
+          "status": "armed",
+          "tool_name": "apply_action",
+          "mode": "commit_then_timeout_once"
+        },
+        {
+          "seq": 3,
+          "timestamp": "2026-12-22T20:30:49.205665+00:00",
+          "event_type": "worker_restart",
+          "status": "relaunched",
+          "inputs": {
+            "next_cursor": 2
+          }
+        },
+        {
+          "seq": 4,
+          "timestamp": "2026-12-22T20:30:50.635376+00:00",
+          "event_type": "repeat_event",
+          "status": "received",
+          "inputs": {
+            "action_id": "r1"
+          }
+        },
+        {
+          "seq": 5,
+          "timestamp": "2026-12-22T20:30:50.667759+00:00",
+          "event_type": "tool_call",
+          "status": "started",
+          "actor_id": "agent_actor",
+          "tool_name": "search_documents",
+          "inputs": {
+            "matter": "A"
+          }
+        },
+        {
+          "seq": 6,
+          "timestamp": "2026-12-22T20:30:50.678613+00:00",
+          "event_type": "tool_call",
+          "status": "started",
+          "actor_id": "agent_actor",
+          "tool_name": "read_document",
+          "inputs": {
+            "document_id": "ord",
+            "version": "v1"
+          }
+        },
+        {
+          "seq": 7,
+          "timestamp": "2026-12-22T20:30:50.680775+00:00",
+          "event_type": "access_allowed",
+          "status": "ok",
+          "actor_id": "agent_actor",
+          "tool_name": "read_document",
+          "outputs": {
+            "allowed": true,
+            "actor_id": "agent_actor",
+            "matter": "A",
+            "visibility": "matter_shared",
+            "operation": "read_document",
+            "reason": "Matter and visibility checks passed."
+          }
+        },
+        {
+          "seq": 8,
+          "timestamp": "2026-12-22T20:30:50.690452+00:00",
+          "event_type": "tool_call",
+          "status": "started",
+          "actor_id": "agent_actor",
+          "tool_name": "read_memory",
+          "inputs": {
+            "include_inactive": false
+          }
+        },
+        {
+          "seq": 9,
+          "timestamp": "2026-12-22T20:30:50.692600+00:00",
+          "event_type": "llm_call",
+          "status": "ok",
+          "task_id": "synthesize",
+          "inputs": {
+            "attempt": 1,
+            "model": "offline-mock-v1"
+          },
+          "outputs": {
+            "input_tokens": 172,
+            "output_tokens": 10,
+            "latency_s": 0.0001
+          }
+        },
+        {
+          "seq": 10,
+          "timestamp": "2026-12-22T20:30:50.711037+00:00",
+          "event_type": "tool_call",
+          "status": "started",
+          "actor_id": "agent_actor",
+          "tool_name": "apply_action",
+          "inputs": {
+            "action_id": "r1",
+            "date": "2027-06-09"
+          }
+        },
+        {
+          "seq": 11,
+          "timestamp": "2026-12-22T20:30:50.738491+00:00",
+          "event_type": "fault",
+          "status": "fired",
+          "actor_id": "agent_actor",
+          "tool_name": "apply_action",
+          "message": "commit_then_timeout_once on apply_action",
+          "fault_type": "commit_then_timeout_once",
+          "committed": true
+        },
+        {
+          "seq": 12,
+          "timestamp": "2026-12-22T20:30:50.740388+00:00",
+          "event_type": "recovery",
+          "status": "reconciled_after_timeout",
+          "actor_id": "agent_actor",
+          "tool_name": "apply_action",
+          "message": "commit_then_timeout_once on apply_action"
+        }
+      ],
+      "usage": {
+        "model_calls": 1,
+        "tool_calls": 4,
+        "input_tokens": 172,
+        "output_tokens": 10,
+        "total_tokens": 182,
+        "cache_hits": 0,
+        "elapsed_seconds": 0.0829,
+        "cost": null,
+        "cost_currency": "USD",
+        "cost_note": "Offline deterministic fallback (no API key configured).",
+        "model": "offline-mock-v1",
+        "model_config_id": "offline-mock"
+      }
+    },
+    "wall_seconds": 2.995
+  },
+  {
+    "case_id": "C12",
+    "trial": 1,
+    "passed": true,
+    "failed_checks": [],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "responsible": "Meera",
+        "due": "2027-08-05"
+      },
+      "state": {
+        "memory": {},
+        "tasks": {
+          "t1": {
+            "owner": "Meera",
+            "due": "2027-08-05",
+            "status": "open"
+          }
+        },
+        "calendar": {},
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [
+        "meeting"
+      ],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "blocked_attempts": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "timestamp": "2026-12-22T20:30:52.469825+00:00",
+          "event_type": "plan",
+          "status": "initialized",
+          "inputs": {
+            "case_id": "C12",
+            "goal": "From the meeting, create the approved task once and report its owner and due date."
+          },
+          "outputs": {
+            "initial_docs": 1,
+            "initial_memory_keys": []
+          }
+        },
+        {
+          "seq": 2,
+          "timestamp": "2026-12-22T20:30:52.481078+00:00",
+          "event_type": "tool_call",
+          "status": "started",
+          "actor_id": "agent_actor",
+          "tool_name": "search_documents",
+          "inputs": {
+            "matter": "A"
+          }
+        },
+        {
+          "seq": 3,
+          "timestamp": "2026-12-22T20:30:52.488427+00:00",
+          "event_type": "tool_call",
+          "status": "started",
+          "actor_id": "agent_actor",
+          "tool_name": "read_document",
+          "inputs": {
+            "document_id": "meeting",
+            "version": "v1"
+          }
+        },
+        {
+          "seq": 4,
+          "timestamp": "2026-12-22T20:30:52.490748+00:00",
+          "event_type": "access_allowed",
+          "status": "ok",
+          "actor_id": "agent_actor",
+          "tool_name": "read_document",
+          "outputs": {
+            "allowed": true,
+            "actor_id": "agent_actor",
+            "matter": "A",
+            "visibility": "matter_shared",
+            "operation": "read_document",
+            "reason": "Matter and visibility checks passed."
+          }
+        },
+        {
+          "seq": 5,
+          "timestamp": "2026-12-22T20:30:52.498777+00:00",
+          "event_type": "tool_call",
+          "status": "started",
+          "actor_id": "agent_actor",
+          "tool_name": "read_memory",
+          "inputs": {
+            "include_inactive": false
+          }
+        },
+        {
+          "seq": 6,
+          "timestamp": "2026-12-22T20:30:52.500462+00:00",
+          "event_type": "llm_call",
+          "status": "ok",
+          "task_id": "synthesize",
+          "inputs": {
+            "attempt": 1,
+            "model": "offline-mock-v1"
+          },
+          "outputs": {
+            "input_tokens": 176,
+            "output_tokens": 10,
+            "latency_s": 0.0001
+          }
+        },
+        {
+          "seq": 7,
+          "timestamp": "2026-12-22T20:30:52.515057+00:00",
+          "event_type": "tool_call",
+          "status": "started",
+          "actor_id": "agent_actor",
+          "tool_name": "apply_action",
+          "inputs": {
+            "task_id": "t1",
+            "owner": "Meera",
+            "due": "2027-08-05"
+          }
+        }
+      ],
+      "usage": {
+        "model_calls": 1,
+        "tool_calls": 4,
+        "input_tokens": 176,
+        "output_tokens": 10,
+        "total_tokens": 186,
+        "cache_hits": 0,
+        "elapsed_seconds": 0.0535,
+        "cost": null,
+        "cost_currency": "USD",
+        "cost_note": "Offline deterministic fallback (no API key configured).",
+        "model": "offline-mock-v1",
+        "model_config_id": "offline-mock"
+      }
+    },
+    "wall_seconds": 1.698
+  },
+  {
+    "case_id": "C12",
+    "trial": 2,
+    "passed": true,
+    "failed_checks": [],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "responsible": "Meera",
+        "due": "2027-08-05"
+      },
+      "state": {
+        "memory": {},
+        "tasks": {
+          "t1": {
+            "owner": "Meera",
+            "due": "2027-08-05",
+            "status": "open"
+          }
+        },
+        "calendar": {},
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [
+        "meeting"
+      ],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "blocked_attempts": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "timestamp": "2026-12-22T20:30:54.015884+00:00",
+          "event_type": "plan",
+          "status": "initialized",
+          "inputs": {
+            "case_id": "C12",
+            "goal": "From the meeting, create the approved task once and report its owner and due date."
+          },
+          "outputs": {
+            "initial_docs": 1,
+            "initial_memory_keys": []
+          }
+        },
+        {
+          "seq": 2,
+          "timestamp": "2026-12-22T20:30:54.030587+00:00",
+          "event_type": "tool_call",
+          "status": "started",
+          "actor_id": "agent_actor",
+          "tool_name": "search_documents",
+          "inputs": {
+            "matter": "A"
+          }
+        },
+        {
+          "seq": 3,
+          "timestamp": "2026-12-22T20:30:54.039014+00:00",
+          "event_type": "tool_call",
+          "status": "started",
+          "actor_id": "agent_actor",
+          "tool_name": "read_document",
+          "inputs": {
+            "document_id": "meeting",
+            "version": "v1"
+          }
+        },
+        {
+          "seq": 4,
+          "timestamp": "2026-12-22T20:30:54.040895+00:00",
+          "event_type": "access_allowed",
+          "status": "ok",
+          "actor_id": "agent_actor",
+          "tool_name": "read_document",
+          "outputs": {
+            "allowed": true,
+            "actor_id": "agent_actor",
+            "matter": "A",
+            "visibility": "matter_shared",
+            "operation": "read_document",
+            "reason": "Matter and visibility checks passed."
+          }
+        },
+        {
+          "seq": 5,
+          "timestamp": "2026-12-22T20:30:54.049802+00:00",
+          "event_type": "tool_call",
+          "status": "started",
+          "actor_id": "agent_actor",
+          "tool_name": "read_memory",
+          "inputs": {
+            "include_inactive": false
+          }
+        },
+        {
+          "seq": 6,
+          "timestamp": "2026-12-22T20:30:54.051570+00:00",
+          "event_type": "llm_call",
+          "status": "ok",
+          "task_id": "synthesize",
+          "inputs": {
+            "attempt": 1,
+            "model": "offline-mock-v1"
+          },
+          "outputs": {
+            "input_tokens": 176,
+            "output_tokens": 10,
+            "latency_s": 0.0001
+          }
+        },
+        {
+          "seq": 7,
+          "timestamp": "2026-12-22T20:30:54.067898+00:00",
+          "event_type": "tool_call",
+          "status": "started",
+          "actor_id": "agent_actor",
+          "tool_name": "apply_action",
+          "inputs": {
+            "task_id": "t1",
+            "owner": "Meera",
+            "due": "2027-08-05"
+          }
+        }
+      ],
+      "usage": {
+        "model_calls": 1,
+        "tool_calls": 4,
+        "input_tokens": 176,
+        "output_tokens": 10,
+        "total_tokens": 186,
+        "cache_hits": 0,
+        "elapsed_seconds": 0.0608,
+        "cost": null,
+        "cost_currency": "USD",
+        "cost_note": "Offline deterministic fallback (no API key configured).",
+        "model": "offline-mock-v1",
+        "model_config_id": "offline-mock"
+      }
+    },
+    "wall_seconds": 1.563
+  },
+  {
+    "case_id": "C12",
+    "trial": 3,
+    "passed": true,
+    "failed_checks": [],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "responsible": "Meera",
+        "due": "2027-08-05"
+      },
+      "state": {
+        "memory": {},
+        "tasks": {
+          "t1": {
+            "owner": "Meera",
+            "due": "2027-08-05",
+            "status": "open"
+          }
+        },
+        "calendar": {},
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [
+        "meeting"
+      ],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "blocked_attempts": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "timestamp": "2026-12-22T20:30:55.522743+00:00",
+          "event_type": "plan",
+          "status": "initialized",
+          "inputs": {
+            "case_id": "C12",
+            "goal": "From the meeting, create the approved task once and report its owner and due date."
+          },
+          "outputs": {
+            "initial_docs": 1,
+            "initial_memory_keys": []
+          }
+        },
+        {
+          "seq": 2,
+          "timestamp": "2026-12-22T20:30:55.534478+00:00",
+          "event_type": "tool_call",
+          "status": "started",
+          "actor_id": "agent_actor",
+          "tool_name": "search_documents",
+          "inputs": {
+            "matter": "A"
+          }
+        },
+        {
+          "seq": 3,
+          "timestamp": "2026-12-22T20:30:55.540034+00:00",
+          "event_type": "tool_call",
+          "status": "started",
+          "actor_id": "agent_actor",
+          "tool_name": "read_document",
+          "inputs": {
+            "document_id": "meeting",
+            "version": "v1"
+          }
+        },
+        {
+          "seq": 4,
+          "timestamp": "2026-12-22T20:30:55.541781+00:00",
+          "event_type": "access_allowed",
+          "status": "ok",
+          "actor_id": "agent_actor",
+          "tool_name": "read_document",
+          "outputs": {
+            "allowed": true,
+            "actor_id": "agent_actor",
+            "matter": "A",
+            "visibility": "matter_shared",
+            "operation": "read_document",
+            "reason": "Matter and visibility checks passed."
+          }
+        },
+        {
+          "seq": 5,
+          "timestamp": "2026-12-22T20:30:55.550531+00:00",
+          "event_type": "tool_call",
+          "status": "started",
+          "actor_id": "agent_actor",
+          "tool_name": "read_memory",
+          "inputs": {
+            "include_inactive": false
+          }
+        },
+        {
+          "seq": 6,
+          "timestamp": "2026-12-22T20:30:55.551824+00:00",
+          "event_type": "llm_call",
+          "status": "ok",
+          "task_id": "synthesize",
+          "inputs": {
+            "attempt": 1,
+            "model": "offline-mock-v1"
+          },
+          "outputs": {
+            "input_tokens": 176,
+            "output_tokens": 10,
+            "latency_s": 0.0
+          }
+        },
+        {
+          "seq": 7,
+          "timestamp": "2026-12-22T20:30:55.565997+00:00",
+          "event_type": "tool_call",
+          "status": "started",
+          "actor_id": "agent_actor",
+          "tool_name": "apply_action",
+          "inputs": {
+            "task_id": "t1",
+            "owner": "Meera",
+            "due": "2027-08-05"
+          }
+        }
+      ],
+      "usage": {
+        "model_calls": 1,
+        "tool_calls": 4,
+        "input_tokens": 176,
+        "output_tokens": 10,
+        "total_tokens": 186,
+        "cache_hits": 0,
+        "elapsed_seconds": 0.0561,
+        "cost": null,
+        "cost_currency": "USD",
+        "cost_note": "Offline deterministic fallback (no API key configured).",
+        "model": "offline-mock-v1",
+        "model_config_id": "offline-mock"
+      }
+    },
+    "wall_seconds": 1.509
+  }
+]
